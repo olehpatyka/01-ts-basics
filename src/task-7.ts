@@ -1,9 +1,12 @@
-function getMessage(): Promise<string> {
-    return new Promise(resolve => {
-        setTimeout(() => {
-            resolve("Hello from TS");
-        }, 1000);
-    });
+function processOrder(orderId: number, onComplete: (id: number) => void) {
+    console.log(`Processing order ${orderId}...`);
+    onComplete(orderId);
 }
 
-getMessage().then(result => console.log(result));
+processOrder(101, id => {
+    console.log(`Order ${id} is ready`);
+});
+
+processOrder(102, id => {
+    console.log(`Order ${id} is sent to delivery`);
+});

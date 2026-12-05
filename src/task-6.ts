@@ -1,7 +1,12 @@
-function getFirstElement<T>(arr: T[]): T {
-    return arr[0];
+function loadFromStorage<T>(key: string, defaultValue: T): T {
+    const saved = localStorage.getItem(key);
+    return saved === null ? defaultValue : JSON.parse(saved);
 }
 
-getFirstElement<number>([1, 2, 3]); // 1
-getFirstElement<string>(["a", "b", "c"]); // "a"
-getFirstElement<boolean>([true, false, true]); // true
+const theme = loadFromStorage<string>("theme", "light");
+const volume = loadFromStorage<number>("volume", 50);
+const favorites = loadFromStorage<string[]>("favorites", []);
+
+favorites.push("Phone");
+
+console.log(theme, volume, favorites);
